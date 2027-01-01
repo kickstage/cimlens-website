@@ -50,7 +50,7 @@ export const plugins: Plugin[] = [
   },
   {
     name: "MCP",
-    text: "Serves the model, its problems and its schema to AI assistants on the same computer.",
+    text: "Connects AI assistants on the same computer: to the standards by default, to your model only if you allow it.",
     feature: "ai-assistants",
   },
 ];
