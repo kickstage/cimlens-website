@@ -1,0 +1,101 @@
+---
+import Base from "../../layouts/Base.astro";
+import Shot from "../../components/Shot.astro";
+import Download from "../../components/Download.astro";
+import { site, href } from "../../data/site";
+import { features } from "../../data/features";
+
+export function getStaticPaths() {
+  return features.map((feature, index) => ({
+    params: { slug: feature.slug },
+    props: { feature, previous: features[index - 1], next: features[index + 1] },
+  }));
+}
+
+const { feature, previous, next } = Astro.props;
+---
+
+<Base title={`${feature.title} | ${site.name}`} description={feature.summary}>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href={href("/features/")}>Features</a> / {feature.name}</p>
+      <h1>{feature.title}</h1>
+      <p class="lead">{feature.lead}</p>
+    </div>
+  </div>
+
+  <section style="padding-top:3rem">
+    <div class="wrap">
+      <Shot file={feature.shots[0].file} alt={feature.shots[0].alt} caption={feature.shots[0].caption} eager />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="prose">
+        {
+          feature.sections.map((section) => (
+            <>
+              <h2>{section.heading}</h2>
+              <p>{section.text}</p>
+            </>
+          ))
+        }
+      </div>
+      <aside class="aside">
+        <h2>In short</h2>
+        <ul>
+          {feature.points.map((point) => <li>{point}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  {
+    feature.shots.length > 1 && (
+      <section>
+        <div class="wrap shots">
+          {feature.shots.slice(1).map((shot) => <Shot file={shot.file} alt={shot.alt} caption={shot.caption} />)}
+        </div>
+      </section>
+    )
+  }
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>Try it on your own model</h2>
+          <p>{site.name} is free and runs on macOS, Windows and Linux. Your files stay on your computer.</p>
+        </div>
+        <Download />
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:3rem">
+    <div class="wrap">
+      <nav class="pager" aria-label="More features">
+        <div>
+          {
+            previous && (
+              <a href={href(`/features/${previous.slug}/`)}>
+                <span>Previous</span>← {previous.name}
+              </a>
+            )
+          }
+        </div>
+        <div style="text-align:right">
+          {
+            next && (
+              <a href={href(`/features/${next.slug}/`)}>
+                <span>Next</span>
+                {next.name} →
+              </a>
+            )
+          }
+        </div>
+      </nav>
+    </div>
+  </section>
+</Base>

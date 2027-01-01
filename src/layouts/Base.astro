@@ -1,0 +1,99 @@
+---
+import "../styles/global.css";
+import { site, href } from "../data/site";
+// The maker's logo as markup, so that its lettering takes the colour of the text around it.
+import makerLogo from "../assets/kickstage-logo.svg?raw";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Structured data for search engines, as a schema.org object. */
+  schema?: Record<string, unknown>;
+}
+
+const { title, description, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(href("/og.png"), Astro.site);
+const path = Astro.url.pathname;
+const under = (prefix: string) => path.startsWith(href(prefix));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
+    <meta name="theme-color" content="#121417" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={href("/")}>
+          <img src={href("/favicon.svg")} alt="" width="30" height="30" />
+          {site.name}
+        </a>
+        <nav aria-label="Main">
+          <a href={href("/features/")} aria-current={under("/features/") ? "page" : undefined}>Features</a>
+          <a class="optional" href={site.docs}>Docs</a>
+          <a class="optional" href={site.repo}>GitHub</a>
+          <a class="button small" href={href("/download/")}>Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <p>{site.name} is free software under the {site.licence} licence, made by</p>
+          <a class="maker" href={site.company.url} aria-label={site.company.brand} set:html={makerLogo} />
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href={href("/features/")}>Features</a></li>
+            <li><a href={href("/download/")}>Download</a></li>
+            <li><a href={href("/cimdesk-alternative/")}>Alternative to CIMdesk</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Developers</h2>
+          <ul>
+            <li><a href={site.docs}>Documentation</a></li>
+            <li><a href={`${site.docs}/plugins/`}>Writing plugins</a></li>
+            <li><a href={site.repo}>Source on GitHub</a></li>
+            <li><a href={site.issues}>Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href={href("/imprint/")}>Imprint</a></li>
+            <li><a href={href("/privacy/")}>Privacy</a></li>
+          </ul>
+        </div>
+        <p class="fine">
+          © {new Date().getFullYear()}
+          {site.company.name} CGMES, CIMdesk and other names belong to their owners and are used to say what
+          {site.name} works with. {site.name} is not affiliated with or endorsed by ENTSO-E, IEC or Power Info.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

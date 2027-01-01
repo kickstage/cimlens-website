@@ -1,0 +1,52 @@
+---
+// The download button. As written it leads to the download page, so it works without JavaScript and on
+// phones; in a desktop browser a small script points it at the installer for the visitor's platform.
+import { release, platformNames } from "../data/release";
+import { site, href } from "../data/site";
+
+interface Props {
+  /** A second button beside it. */
+  secondary?: { label: string; href: string };
+}
+
+const { secondary } = Astro.props;
+const targets = release
+  ? Object.fromEntries(Object.entries(release.primary).map(([platform, asset]) => [platform, asset.url]))
+  : {};
+---
+
+<div class="download">
+  <div class="actions">
+    <a class="button" href={href("/download/")} data-download={JSON.stringify(targets)} data-names={JSON.stringify(platformNames)}>
+      Download {site.name}
+    </a>
+    {secondary && <a class="button quiet" href={secondary.href}>{secondary.label}</a>}
+  </div>
+  <p class="under">
+    {
+      release ? (
+        <>
+          Version {release.version} · Free, {site.licence} licence · <a href={href("/download/")}>Other platforms</a>
+        </>
+      ) : (
+        <>Free, {site.licence} licence · macOS, Windows and Linux</>
+      )
+    }
+  </p>
+</div>
+
+<script is:inline>
+  (() => {
+    const agent = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
+    if (/iphone|ipad|android/i.test(navigator.userAgent)) return;
+    const platform = /mac/i.test(agent) ? "mac" : /win/i.test(agent) ? "windows" : /linux|x11/i.test(agent) ? "linux" : null;
+    if (!platform) return;
+    for (const button of document.querySelectorAll("a[data-download]")) {
+      const targets = JSON.parse(button.dataset.download);
+      const names = JSON.parse(button.dataset.names);
+      if (!targets[platform]) continue;
+      button.href = targets[platform];
+      button.textContent = "Download for " + names[platform];
+    }
+  })();
+</script>

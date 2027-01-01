@@ -1,0 +1,329 @@
+// The feature groups, in the order the site shows them. Each becomes a page under /features/<slug>/.
+export interface Shot {
+  file: string;
+  alt: string;
+  caption: string;
+}
+
+export interface Feature {
+  slug: string;
+  /** Short name, for navigation and cards. */
+  name: string;
+  /** The page's heading, with the term people search for. */
+  title: string;
+  /** Meta description and card text. */
+  summary: string;
+  lead: string;
+  sections: { heading: string; text: string }[];
+  points: string[];
+  shots: Shot[];
+}
+
+export const features: Feature[] = [
+  {
+    slug: "browse",
+    name: "Browse a model",
+    title: "A CGMES viewer for whole deliveries",
+    summary:
+      "Open CIMXML files, folders or zip archives and read the model by containment, by class or by file, with every attribute and reference one click away.",
+    lead: "Point CIMlens at a folder or a zip archive of CIMXML files and it loads the whole delivery, EQ, SSH, TP, SV, DL, GL and boundary files together, into one model you can walk through.",
+    sections: [
+      {
+        heading: "Three ways into the same model",
+        text: "The hierarchy follows containment: region, substation, voltage level, equipment, terminals. The class list shows how many objects of each class there are and opens any class as a table. The model list shows what each file contributes and what it depends on.",
+      },
+      {
+        heading: "An object, completely",
+        text: "An object's page lists its attributes grouped by the file and profile they come from, so you see at a glance that the name is from EQ and the in-service flag from SSH. Below are the attributes the standard defines but the model leaves out, and every object that refers to this one.",
+      },
+      {
+        heading: "Tables you can work with",
+        text: "Any class opens as a table with one row per object and one column per attribute. Sort it, follow references from it, and export it as CSV.",
+      },
+    ],
+    points: [
+      "CGMES 2.4.15 and CGMES 3.0",
+      "Files, folders and zip archives, several at once",
+      "Filter the whole view by profile: EQ, SSH, TP, SV, DL, GL, boundary",
+      "Dangling references counted and listed as the model loads",
+      "Workspace files keep what you had open",
+    ],
+    shots: [
+      {
+        file: "01-browse-object",
+        alt: "CIMlens showing the containment hierarchy on the left and a power transformer with its attributes per profile and its references on the right",
+        caption: "The hierarchy, and a transformer with its attributes per profile and everything that refers to it.",
+      },
+      {
+        file: "02-class-table",
+        alt: "All AC line segments of a CGMES model as a sortable table in CIMlens",
+        caption: "A class as a table, ready to sort or export as CSV.",
+      },
+    ],
+  },
+  {
+    slug: "search",
+    name: "Find anything",
+    title: "Search a CIM model by name, mRID, class or attribute",
+    summary:
+      "One search box finds objects by name or mRID, and classes and attributes of the schema, each with its place in the network.",
+    lead: "Most questions about a model start with finding one thing. CIMlens has one search box for that, and it answers as you type.",
+    sections: [
+      {
+        heading: "Objects, classes and attributes together",
+        text: "Type part of a name or an mRID and the matching objects appear with their class and their place in the network, so two busbars of the same name are easy to tell apart. Classes and attributes of the schema are found the same way: open a class as a table, or jump to its definition.",
+      },
+      {
+        heading: "Made for the keyboard",
+        text: "Arrow keys choose, Return opens, and a modifier opens the table or the definition instead. Back and forward work as in a browser, so a detour never loses your place.",
+      },
+    ],
+    points: [
+      "Names, descriptions and mRIDs",
+      "Classes and attributes of the loaded CGMES version",
+      "The path of each hit: region, substation, voltage level",
+      "Filters by name and class in the hierarchy as well",
+    ],
+    shots: [
+      {
+        file: "13-go-to-search",
+        alt: "CIMlens search for busbar listing a class, an attribute and matching objects with their substation and voltage level",
+        caption: "A search for \u201cbusbar\u201d: the class, an attribute, and every object with its place in the network.",
+      },
+    ],
+  },
+  {
+    slug: "validation",
+    name: "Validate",
+    title: "CGMES validation with schema checks and SHACL rule sets",
+    summary:
+      "Every model is checked against the CGMES schema as it loads. ENTSO-E's SHACL rule sets for the application profiles and QoCDC run on request.",
+    lead: "CIMlens tells you what is wrong with a model, which rule says so, and takes you to the object in one click.",
+    sections: [
+      {
+        heading: "Schema checks as the model loads",
+        text: "Attributes that do not belong to a class, references to objects that are not there, values of the wrong type: these are found while the files load and counted in the status bar before you have clicked anything.",
+      },
+      {
+        heading: "ENTSO-E rule sets on request",
+        text: "For the deeper checks, CIMlens runs SHACL rule sets: the constraints ENTSO-E publishes for the CGMES application profiles, and the quality rules of QoCDC. Choose the files to run, or take the quick ones; the rules of a profile only look at that profile's files.",
+      },
+      {
+        heading: "Findings you can act on",
+        text: "Problems are grouped by rule, filtered by profile, and open as a table that exports to CSV. Each finding links to the object it is about.",
+      },
+    ],
+    points: [
+      "Schema checks for CGMES 2.4.15 and 3.0",
+      "SHACL, including SPARQL-based constraints",
+      "Findings as a list or as a table, with CSV export",
+    ],
+    shots: [
+      {
+        file: "03-validation-problems",
+        alt: "CIMlens problems list grouped by rule next to the same findings as a table",
+        caption: "Findings grouped by rule on the left, and as a table on the right.",
+      },
+      {
+        file: "10-rule-sets",
+        alt: "CIMlens dialog listing the CGMES 3.0 constraint files of ENTSO-E to choose from",
+        caption: "Choosing which of ENTSO-E's CGMES 3.0 constraint files to run.",
+      },
+    ],
+  },
+  {
+    slug: "edit",
+    name: "Edit",
+    title: "A CGMES editor that changes only what you changed",
+    summary:
+      "Change values, references and whole objects with undo. Files are written back as they were, except for your edits.",
+    lead: "Fixing a name, a limit or a reference should not mean opening a 200 MB XML file in a text editor. In CIMlens you edit the value where you read it.",
+    sections: [
+      {
+        heading: "Edit in place, undo freely",
+        text: "Values, references and objects can be changed, added and removed. Every edit is marked, shows the value it replaced, and can be undone or reverted one by one.",
+      },
+      {
+        heading: "Files stay what they were",
+        text: "When you export, CIMlens writes the changed files and leaves everything you did not touch as it was. A colleague comparing the old file with the new one sees your change and nothing else.",
+      },
+    ],
+    points: [
+      "Undo and redo for every change",
+      "Export the changed files, or only the changes as difference models",
+      "Nothing is written until you export",
+    ],
+    shots: [
+      {
+        file: "08-edit-value",
+        alt: "An edited description in CIMlens with the earlier value struck through below it and a change counter in the toolbar",
+        caption: "An edited value, with what it replaced and a count of pending changes.",
+      },
+    ],
+  },
+  {
+    slug: "compare",
+    name: "Compare and difference models",
+    title: "Compare CGMES models and work with CIM difference models",
+    summary:
+      "Compare two models, review every change, and read or write difference models as IEC 61970-552 defines them.",
+    lead: "What changed between yesterday's delivery and today's? CIMlens compares two models object by object and shows the answer as a list you can review.",
+    sections: [
+      {
+        heading: "Compare two models",
+        text: "Load a model, compare it with another, and see what was added, removed and changed, by file and by object. Each change links to the object it concerns.",
+      },
+      {
+        heading: "Difference models in and out",
+        text: "Your own edits, or the result of a comparison, can be exported as difference models in the format of IEC 61970-552, with forward and reverse differences. A difference model you receive can be applied to the loaded model and reviewed before anything is written.",
+      },
+    ],
+    points: [
+      "Changes as a list of values or as the difference model itself",
+      "Apply a difference model to the loaded model",
+      "Export difference models or the changed files",
+      "Revert single changes before exporting",
+    ],
+    shots: [
+      {
+        file: "09-difference-model",
+        alt: "A pending change shown in CIMlens as an IEC 61970-552 difference model with forward and reverse differences",
+        caption: "A pending change as the difference model CIMlens would write.",
+      },
+    ],
+  },
+  {
+    slug: "query",
+    name: "Query",
+    title: "Query CGMES models with SPARQL",
+    summary:
+      "A query builder for everyday questions and a SPARQL editor with completion for the rest. Results are tables that export to CSV.",
+    lead: "Some questions are not a search: how many transformers per substation, which lines lack a limit. CIMlens answers them with queries over the loaded model.",
+    sections: [
+      {
+        heading: "Build a query without writing one",
+        text: "Pick a class, add conditions, choose the columns and the order. The builder covers the everyday questions and shows the result as you go.",
+      },
+      {
+        heading: "SPARQL when you need it",
+        text: "The code editor runs SPARQL over the model. The model's prefixes are already declared, and completion knows the classes and attributes of the loaded CGMES version. Queries can be saved with the workspace and come with examples to start from.",
+      },
+    ],
+    points: [
+      "SELECT queries with aggregates, grouping and ordering",
+      "Completion for classes and attributes",
+      "Saved queries and examples",
+      "Results as tables, with CSV export",
+    ],
+    shots: [
+      {
+        file: "06-sparql-query",
+        alt: "A SPARQL query in CIMlens counting the objects of each class, with the result table below",
+        caption: "Counting objects by class with SPARQL.",
+      },
+    ],
+  },
+  {
+    slug: "diagrams-and-map",
+    name: "Diagrams and map",
+    title: "CGMES diagram layout and geographical location, drawn",
+    summary:
+      "CIMlens draws the diagram layout (DL) and geographical location (GL) profiles a model carries, and jumps between a symbol and its object.",
+    lead: "When a model comes with diagram layout or geographical location data, CIMlens draws it, so you can see where an object sits instead of reading coordinates.",
+    sections: [
+      {
+        heading: "Diagrams from the DL profile",
+        text: "The diagrams a model defines are drawn with symbols for busbars, lines, transformers, switches, generators and loads. Click a symbol to open its object, or go from an object to its place in the diagram. Diagrams export as SVG.",
+      },
+      {
+        heading: "A map from the GL profile",
+        text: "Substations and lines with geographical locations appear on a map, coloured by voltage level, with a legend to switch levels on and off.",
+      },
+    ],
+    points: [
+      "Draws what the model defines; it does not invent a layout",
+      "From symbol to object and back",
+      "SVG export",
+      "Voltage levels as map layers",
+    ],
+    shots: [
+      {
+        file: "04-diagram",
+        alt: "A diagram of a CGMES test model drawn by CIMlens from its diagram layout profile",
+        caption: "A diagram drawn from the model's diagram layout profile.",
+      },
+      {
+        file: "05-map",
+        alt: "Lines of a CGMES test model on a map in CIMlens, coloured by voltage level",
+        caption: "Lines on the map, coloured by voltage level.",
+      },
+    ],
+  },
+  {
+    slug: "studio",
+    name: "Profiles of your own",
+    title: "Read the CIM schema and define profiles of your own",
+    summary:
+      "The Studio shows the schema a model is read against, with documentation and inheritance, and lets you add classes, attributes and stricter rules of your own.",
+    lead: "Every TSO and DSO extends the CIM somewhere. The Studio is where you read the standard and describe what you added to it.",
+    sections: [
+      {
+        heading: "The schema, readable",
+        text: "Browse the packages of the loaded CGMES version, read a class's documentation, and see its inheritance and associations as a diagram, with the number of objects the loaded model has of each.",
+      },
+      {
+        heading: "Extensions as a project",
+        text: "A project adds classes, enumerations, attributes and associations of your own, or makes a multiplicity of the standard stricter. The loaded model is checked against it as you go, and the project is saved with the workspace so a team can share it.",
+      },
+    ],
+    points: [
+      "CGMES 2.4.15 and 3.0 schemas built in",
+      "Inheritance and associations as diagrams",
+      "Your own classes, attributes and enumerations",
+      "The model is validated against your profile",
+    ],
+    shots: [
+      {
+        file: "07-studio-schema",
+        alt: "The class ACLineSegment in the CGMES 3.0 schema in CIMlens with its documentation and an inheritance diagram",
+        caption: "ACLineSegment in the CGMES 3.0 schema: documentation, inheritance and how many objects the model has.",
+      },
+    ],
+  },
+  {
+    slug: "plugins-and-ai",
+    name: "Plugins and AI",
+    title: "Extend CIMlens with plugins, and connect AI assistants over MCP",
+    summary:
+      "Plugins add data sources, exports, checks, commands and views. A built-in MCP server lets AI assistants on the same computer work with the model.",
+    lead: "CIMlens is built from plugins, and you can add your own: read from your asset database, export to your planning tool, run the checks your process needs.",
+    sections: [
+      {
+        heading: "Plugins in a sandbox",
+        text: "Reading CIMXML, the rules, the queries, the diagrams and the map are all plugins that come with CIMlens. Further plugins are installed from a file. Each is a WebAssembly component that runs in a sandbox and reaches only what you granted when you installed it.",
+      },
+      {
+        heading: "An MCP server for AI assistants",
+        text: "AI clients that speak the Model Context Protocol, such as Claude, can work with the model in the window in front: its data, its problems, the schema. The server is off until you switch it on and listens on your computer only. Clients read unless you allow changes; a change they make shows in the window and is undone like one of your own.",
+      },
+    ],
+    points: [
+      "Data sources, file formats, exports, checks, commands and views",
+      "Plugins written in Rust, packaged as one file",
+      "Permissions granted per plugin at install",
+      "MCP server off by default, local only",
+    ],
+    shots: [
+      {
+        file: "12-plugins",
+        alt: "The plugin list in the CIMlens settings showing the plugins the application is built from",
+        caption: "The plugins CIMlens itself is built from.",
+      },
+      {
+        file: "11-mcp-settings",
+        alt: "The MCP settings of CIMlens with the server switched off and changes by clients not allowed",
+        caption: "The MCP server is off until you switch it on.",
+      },
+    ],
+  },
+];

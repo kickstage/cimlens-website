@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base title={`Imprint | ${site.name}`} description={`Who is behind ${site.name}.`}>
+  <div class="page-head">
+    <div class="narrow">
+      <h1>Imprint</h1>
+    </div>
+  </div>
+
+  <section style="padding-top:3rem">
+    <div class="narrow prose">
+      <p>{site.name} and this website are made and published by:</p>
+      <p>
+        <strong>{site.company.name}</strong><br />
+        <a href={site.company.url}>{site.company.url.replace("https://", "")}</a>
+      </p>
+      <p>
+        The company's address, register entry and contact details are on the Kickstage website. Problems with
+        {site.name} are best reported on <a href={site.issues}>GitHub</a>.
+      </p>
+      <h2>Licence</h2>
+      <p>
+        {site.name} is free software under the <a href={`${site.repo}/blob/main/LICENSE`}>MIT licence</a>. It comes
+        without warranty of any kind.
+      </p>
+      <h2>Names</h2>
+      <p>
+        CGMES, ENTSO-E, IEC, CIMdesk, CIMSpy and other names on this site belong to their owners. They are used to say
+        what {site.name} works with or is compared to. {site.name} is not affiliated with or endorsed by any of them.
+      </p>
+      <p>The screenshots show ENTSO-E's public CGMES test configurations.</p>
+    </div>
+  </section>
+</Base>

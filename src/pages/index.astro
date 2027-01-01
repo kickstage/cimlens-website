@@ -1,0 +1,190 @@
+---
+import Base from "../layouts/Base.astro";
+import Shot from "../components/Shot.astro";
+import Download from "../components/Download.astro";
+import { site, href } from "../data/site";
+import { features } from "../data/features";
+import { release } from "../data/release";
+
+const feature = (slug: string) => features.find((f) => f.slug === slug)!;
+const rows = [
+  {
+    f: feature("validation"),
+    heading: "See why validation fails",
+    text: "Schema checks run as the model loads. ENTSO-E's SHACL rule sets for the CGMES application profiles and QoCDC run when you ask. Every finding names its rule and opens its object.",
+    shot: 0,
+  },
+  {
+    f: feature("compare"),
+    heading: "Compare models, exchange differences",
+    text: "Compare two models and review what changed. Read and write difference models as IEC 61970-552 defines them, and apply one to the model you have open.",
+    shot: 0,
+  },
+  {
+    f: feature("query"),
+    heading: "Ask the model with SPARQL",
+    text: "Build a query by picking a class and conditions, or write SPARQL with completion for the classes and attributes of the loaded CGMES version.",
+    shot: 0,
+  },
+  {
+    f: feature("diagrams-and-map"),
+    heading: "Diagrams and a map, when the model has them",
+    text: "CIMlens draws the diagram layout and geographical location profiles, and takes you from a symbol to its object and back.",
+    shot: 0,
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: site.name,
+  description: site.description,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "macOS, Windows, Linux",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  license: "https://opensource.org/licenses/MIT",
+  url: Astro.site,
+  downloadUrl: new URL(href("/download/"), Astro.site),
+  softwareVersion: release?.version,
+  author: { "@type": "Organization", name: site.company.brand, url: site.company.url },
+};
+---
+
+<Base title={`${site.name}: open-source CGMES viewer, validator and editor`} description={site.description} schema={schema}>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Open source · CGMES 2.4.15 and 3.0 · macOS, Windows, Linux</p>
+      <h1>The open-source viewer and editor for <em>CGMES models</em></h1>
+      <p class="lead">
+        {site.name} is a free desktop application for CIM grid models. Browse, validate, edit, compare and query whole
+        CIMXML deliveries, on your own computer.
+      </p>
+      <Download secondary={{ label: "View on GitHub", href: site.repo }} />
+      <Shot
+        file="01-browse-object"
+        alt="CIMlens with a CGMES model open: the containment hierarchy on the left, a power transformer's attributes and references on the right"
+        eager
+      />
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="points">
+        <div>
+          <h3>Free and open source</h3>
+          <p>MIT licence, source on GitHub. No licence key, no account, no seat count.</p>
+        </div>
+        <div>
+          <h3>Local and private</h3>
+          <p>A desktop application. Your models stay on your computer and are never uploaded.</p>
+        </div>
+        <div>
+          <h3>Built for the real work</h3>
+          <p>Whole deliveries, all profiles together, written back unchanged except for your edits.</p>
+        </div>
+        <div>
+          <h3>Extensible</h3>
+          <p>Plugins add data sources, exports and checks. An MCP server connects AI assistants.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What you can do with a CIM model</h2>
+        <p>
+          From opening a delivery to handing back a corrected one, {site.name} covers the daily work with CGMES and
+          CIMXML files.
+        </p>
+      </div>
+      {
+        rows.map((row, index) => (
+          <div class:list={["row", { flip: index % 2 === 1 }]}>
+            <div class="row-text">
+              <h3>{row.heading}</h3>
+              <p>{row.text}</p>
+              <a class="more" href={href(`/features/${row.f.slug}/`)}>
+                More on {row.f.name.toLowerCase()} →
+              </a>
+            </div>
+            <Shot file={row.f.shots[row.shot].file} alt={row.f.shots[row.shot].alt} sizes="(min-width: 60rem) 44rem, 100vw" />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Everything in {site.name}</h2>
+      </div>
+      <ul class="cards">
+        {
+          features.map((f) => (
+            <li>
+              <a class="card" href={href(`/features/${f.slug}/`)}>
+                <h3>{f.name}</h3>
+                <p>{f.summary}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>Build on it</h2>
+          <p>
+            {site.name} is made of plugins, and yours can sit beside them: read from your own systems, export to your
+            own formats, add the checks your process needs. The developer documentation takes you from an empty crate
+            to an installed plugin.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="button quiet" href={`${site.docs}/plugins/`}>Developer docs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>A free, open-source alternative to CIMdesk</h2>
+          <p>
+            Not an ENTSO-E member, working on a Mac or on Linux, or wanting a tool you can read and extend? See how
+            {site.name} compares.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="button quiet" href={href("/cimdesk-alternative/")}>Compare</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow" style="text-align:center">
+      <h2>Open your first model in a minute</h2>
+      <p class="lead" style="margin:1rem 0 2rem">Download, open a folder of CIMXML files, and look around.</p>
+      <div style="display:inline-block;text-align:center">
+        <Download />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section :global(.download .actions) {
+    justify-content: center;
+  }
+</style>

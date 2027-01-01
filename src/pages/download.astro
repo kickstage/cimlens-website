@@ -1,0 +1,102 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { release, platformNames, type Platform } from "../data/release";
+
+const platforms: { id: Platform; requires: string }[] = [
+  { id: "mac", requires: "Apple silicon or Intel" },
+  { id: "windows", requires: "Windows 10 or 11, 64-bit" },
+  { id: "linux", requires: "A 64-bit distribution with WebKitGTK 4.1" },
+];
+const megabytes = (bytes: number) => `${Math.round(bytes / 1e6)} MB`;
+const released = release
+  ? new Date(release.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+  : null;
+---
+
+<Base
+  title={`Download ${site.name} for macOS, Windows and Linux`}
+  description="Download CIMlens, the free and open-source CGMES viewer and editor, for macOS, Windows and Linux."
+>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Download {site.name}</h1>
+      {
+        release ? (
+          <p class="lead">
+            Version {release.version}, released {released}. Free under the {site.licence} licence.{" "}
+            <a href={release.notes}>Release notes</a>
+          </p>
+        ) : (
+          <p class="lead">
+            The first public release is being prepared. Installers for macOS, Windows and Linux will appear here and on
+            the <a href={site.releases}>releases page on GitHub</a>.
+          </p>
+        )
+      }
+    </div>
+  </div>
+
+  <section style="padding-top:3rem">
+    <div class="wrap">
+      <div class="platforms">
+        {
+          platforms.map(({ id, requires }) => {
+            const assets = release?.all[id] ?? [];
+            return (
+              <div class="platform" data-platform={id}>
+                <h2 style="font-size:1.4rem">{platformNames[id]}</h2>
+                {assets.length ? (
+                  <>
+                    <div>
+                      <a class="button" href={assets[0].url}>
+                        Download for {platformNames[id]}
+                      </a>
+                    </div>
+                    <ul>
+                      {assets.map((asset) => (
+                        <li>
+                          <a href={asset.url}>{asset.label}</a> <span class="note">{megabytes(asset.size)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p class="note">{release ? "No installer in this release yet." : "Coming with the first release."}</p>
+                )}
+                <p class="req">{requires}</p>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow prose">
+      <h2>After installing</h2>
+      <p>
+        Open {site.name} and choose a folder or a zip archive of CIMXML files. Nothing
+        is uploaded: the model is read and kept on your computer.
+      </p>
+      <p>
+        {site.name} checks for new versions and offers to install them. The <a href={site.docs}>documentation</a>
+        is also built into the application, under Help.
+      </p>
+      <h2>Build it yourself</h2>
+      <p>
+        The source is on <a href={site.repo}>GitHub</a>. The README there says what you need to build {site.name} from
+        it.
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const agent = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
+      const platform = /mac/i.test(agent) ? "mac" : /win/i.test(agent) ? "windows" : /linux|x11/i.test(agent) ? "linux" : null;
+      document.querySelector(`[data-platform="${platform}"]`)?.classList.add("current");
+    })();
+  </script>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, href } from "../data/site";
+---
+
+<Base title={`Page not found | ${site.name}`} description="This page does not exist.">
+  <div class="page-head">
+    <div class="narrow">
+      <h1>This page does not exist</h1>
+      <p class="lead">The address may be mistyped, or the page has moved.</p>
+      <p class="actions" style="margin-top:2rem">
+        <a class="button" href={href("/")}>Go to the start page</a>
+        <a class="button quiet" href={href("/features/")}>See the features</a>
+      </p>
+    </div>
+  </div>
+</Base>

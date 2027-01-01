@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import Shot from "../../components/Shot.astro";
+import { site, href } from "../../data/site";
+import { features } from "../../data/features";
+---
+
+<Base
+  title={`Features of ${site.name}: browse, validate, edit, compare and query CGMES`}
+  description="What CIMlens does with CGMES and CIMXML models: browsing, search, validation with SHACL, editing, difference models, SPARQL, diagrams, custom profiles, plugins and MCP."
+>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Everything {site.name} does with a CGMES model</h1>
+      <p class="lead">
+        One application for the work around CIM grid models, from a first look at a delivery to a corrected file or a
+        difference model going back out.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      {
+        features.map((f, index) => (
+          <div class:list={["row", { flip: index % 2 === 1 }]}>
+            <div class="row-text">
+              <h2 style="font-size:1.6rem;margin-bottom:.75rem">{f.name}</h2>
+              <p>{f.summary}</p>
+              <a class="more" href={href(`/features/${f.slug}/`)}>
+                {f.title} →
+              </a>
+            </div>
+            <Shot file={f.shots[0].file} alt={f.shots[0].alt} sizes="(min-width: 60rem) 44rem, 100vw" eager={index === 0} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+// A screenshot from /screenshots, by its file name without the extension.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  file: string;
+  alt: string;
+  caption?: string;
+  /** Above the fold: load at once instead of when scrolled to. */
+  eager?: boolean;
+  sizes?: string;
+}
+
+const { file, alt, caption, eager = false, sizes = "(min-width: 72rem) 72rem, 100vw" } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>("/screenshots/*.png", { eager: true });
+const found = all[`/screenshots/${file}.png`];
+if (!found) throw new Error(`No screenshot named ${file}`);
+---
+
+<figure class="shot">
+  <Image
+    src={found.default}
+    alt={alt}
+    widths={[720, 1200, 1800, 2880]}
+    sizes={sizes}
+    format="webp"
+    quality={82}
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : undefined}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
