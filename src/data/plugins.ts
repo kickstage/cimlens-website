@@ -3,8 +3,8 @@
 export interface Plugin {
   name: string;
   text: string;
-  /** The feature page that shows what the plugin does, where there is one. */
-  feature?: string;
+  /** The feature page that shows what the plugin does. */
+  feature: string;
 }
 
 export const plugins: Plugin[] = [
@@ -41,10 +41,12 @@ export const plugins: Plugin[] = [
   {
     name: "Curves",
     text: "Gathers the points of tap changer tables and capability curves into rows you can read and plot.",
+    feature: "curves",
   },
   {
     name: "Regions",
     text: "Exports everything that belongs to one geographical region as a model of its own.",
+    feature: "regions",
   },
   {
     name: "MCP",

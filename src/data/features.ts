@@ -299,6 +299,86 @@ export const features: Feature[] = [
     ],
   },
   {
+    slug: "curves",
+    name: "Curves and tables",
+    title: "Tap changer tables and capability curves, drawn and listed",
+    summary:
+      "CIM spreads a tap changer table or a capability curve over one object per point. CIMlens gathers the points into a chart and a table on the owner's page.",
+    lead: "In CIMXML a tap changer table with 31 steps is 32 objects, and a capability curve is a curve plus one object per point. CIMlens puts them back together, so you read a table as a table and a curve as a curve.",
+    sections: [
+      {
+        heading: "On the page of the object that owns the points",
+        text: "Open a ratio or phase tap changer table, a reactive capability curve or a non-linear shunt compensator, and its page has a Points section: the values as rows, ordered along the step or the x value, and the columns that change drawn as lines above them.",
+      },
+      {
+        heading: "Units and shape as the model states them",
+        text: "A curve's units come from the curve itself, and a curve that holds its value between points is drawn in steps. Columns that are the same at every point are named once instead of being drawn as a flat line.",
+      },
+      {
+        heading: "Still the objects they are",
+        text: "Every row is an object of the model. Click a row to open that point with its attributes and the file it comes from, and edit it like any other object.",
+        link: { label: "More on editing", href: "/features/edit/" },
+      },
+    ],
+    points: [
+      "Ratio and phase tap changer tables",
+      "Reactive capability curves",
+      "Non-linear shunt compensator points",
+      "Chart and table on one page, each row a link to its point",
+    ],
+    shots: [
+      {
+        file: "14-tap-changer-table",
+        alt: "A ratio tap changer table in CIMlens: charts of ratio and reactance against the step above the table of 31 points",
+        caption: "A ratio tap changer table: 31 point objects read as one table.",
+      },
+      {
+        file: "15-capability-curve",
+        alt: "A reactive capability curve in CIMlens with its two reactive power limits drawn against active power and the three points listed below",
+        caption: "A generator's reactive capability curve, with the units the curve states.",
+      },
+    ],
+  },
+  {
+    slug: "regions",
+    name: "Export a region",
+    title: "Split a CGMES model by region",
+    summary:
+      "Write everything that belongs to one geographical region or subregion as a model of its own, or split the whole model into a folder per region.",
+    lead: "A merged model is often more than you need. CIMlens cuts out one geographical region, with everything that belongs to it, and writes it as the same kinds of files the model came in.",
+    sections: [
+      {
+        heading: "Choose a region, see what you get",
+        text: "File > Export > Region lists the regions and subregions with their substations. Choose one and the dialog says how many objects, substations and tie-lines the export will hold before anything is written.",
+      },
+      {
+        heading: "What belongs to a region",
+        text: "Substations of the region and its subregions, with their voltage levels, bays, nodes and equipment. Lines and other equipment outside a substation are in when everything they connect to is in. What describes a kept object comes along, such as terminals, transformer ends, limits, measurements and state values, and so does what it needs, such as base voltages and curves with their points.",
+      },
+      {
+        heading: "Tie-lines, your choice",
+        text: "Equipment that connects the region with what lies outside is left out, or, with one tick, kept together with the nodes it ends on outside and the substations those stand in.",
+      },
+      {
+        heading: "Or split the whole model",
+        text: "Split by region or by subregion writes every one of them as a model of its own, a folder each.",
+      },
+    ],
+    points: [
+      "One region or subregion as a model of its own",
+      "Object, substation and tie-line counts before you export",
+      "Tie-lines included or left out",
+      "Split the whole model into a folder per region",
+    ],
+    shots: [
+      {
+        file: "16-region-export",
+        alt: "The Export region dialog of CIMlens listing regions and subregions with their substations, one region chosen and tie-lines included",
+        caption: "Choosing a region: the dialog counts what the export will hold.",
+      },
+    ],
+  },
+  {
     slug: "ai-assistants",
     name: "AI assistants",
     title: "Ask an AI assistant about your CGMES model, over MCP",

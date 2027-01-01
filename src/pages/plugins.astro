@@ -32,18 +32,11 @@ const docs = `${site.docs}/plugins`;
         {
           plugins.map((p) => (
             <li>
-              {p.feature ? (
-                <a class="card" href={href(`/features/${p.feature}/`)}>
-                  <h3>{p.name}</h3>
-                  <p>{p.text}</p>
-                  <span class="more">See it at work →</span>
-                </a>
-              ) : (
-                <div class="card">
-                  <h3>{p.name}</h3>
-                  <p>{p.text}</p>
-                </div>
-              )}
+              <a class="card" href={href(`/features/${p.feature}/`)}>
+                <h3>{p.name}</h3>
+                <p>{p.text}</p>
+                <span class="more">See it at work →</span>
+              </a>
             </li>
           ))
         }
