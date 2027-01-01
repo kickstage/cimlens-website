@@ -212,7 +212,7 @@ export const features: Feature[] = [
       },
       {
         heading: "Not fluent in SPARQL? Ask your AI assistant",
-        text: "Connect the AI assistant you already use, such as Claude, and put the question in your own words. It reads the schema and puts the query into the Query page for you to run, so the result stays on your screen. If you allow it to read the model, it can run the query itself and explain what came back.",
+        text: "Connect the AI assistant you already use, such as Claude, and put the question in your own words. It reads the schema and puts the query into the Query page for you to run, so the result stays on your screen. If you let it work with the model, which CIMlens asks you about first, it can run the query itself and explain what came back.",
         link: { label: "AI assistants and what they may see", href: "/features/ai-assistants/" },
       },
     ],
@@ -429,27 +429,27 @@ export const features: Feature[] = [
   {
     slug: "ai-assistants",
     name: "AI assistants",
-    title: "Ask an AI assistant about your CGMES model, and decide what it may see",
+    title: "Ask an AI assistant about your CGMES model, and decide whether it may see it",
     summary:
-      "A built-in MCP server connects the AI assistant you already use. By default it sees the standards and none of your data; you choose whether it may read or change a model.",
-    lead: "You do not have to know SPARQL or the CIM class names to question a model. Connect an AI assistant such as Claude and ask in your own words. How much of your model it gets to see is your decision, and the default is nothing.",
+      "A built-in MCP server connects the AI assistant you already use. It reads the standards freely; before it reads or changes the data of a workspace, CIMlens asks you.",
+    lead: "You do not have to know SPARQL or the CIM class names to question a model. Connect an AI assistant such as Claude and ask in your own words. Whether it gets to see your data is your decision, and CIMlens asks you for it once per workspace.",
     sections: [
       {
-        heading: "Your data stays put unless you say otherwise",
-        text: "What an assistant reads goes to whoever runs the model behind it. So CIMlens starts at “Standards only”: the assistant can read the CGMES standards and your own profiles and work in the Studio, and sees nothing of the model you have open. Tools it has no permission for are not offered to it at all.",
+        heading: "Your data stays put until you say otherwise",
+        text: "What an assistant reads goes to whoever runs the AI model behind it. So an assistant you connect starts with the CGMES standards, your own profiles and the Studio, and sees nothing of the model you have open.",
+      },
+      {
+        heading: "Asked once per workspace",
+        text: "The first time an assistant wants to read or change the data of a workspace, CIMlens asks you in that window, and the assistant waits for your answer. Allow it, and it can read objects and values, run queries, rule sets and exports, and change the model. Decline, and it gets nothing of that workspace and is told so. There are no levels to configure and nothing to remember to switch off.",
+      },
+      {
+        heading: "The answer stays with the workspace",
+        text: "Your answer is saved with the workspace, so a delivery you declined stays closed to assistants while they work on your other models. The status bar says how things stand for the model in front, and is where you change your mind. A model without a saved workspace is asked about again in the next window.",
       },
       {
         heading: "Queries written for you, results that stay on your screen",
-        text: "Even at “Standards only” an assistant can write a query for you. Ask “which lines have no current limit?” and it looks up the classes in the schema and puts the SPARQL into the Query page. You run it, and the result stays on your screen. The assistant is told only whether the query is well-formed.",
+        text: "An assistant can write a query for you even where you keep the data to yourself. Ask “which lines have no current limit?” and it looks up the classes in the schema and puts the SPARQL into the Query page. You run it, and the result stays on your screen. The assistant is told only whether the query is well-formed.",
         link: { label: "More on queries", href: "/features/query/" },
-      },
-      {
-        heading: "Three levels, and single switches behind them",
-        text: "“Read the model” lets assistants read objects and values, run queries and list problems and changes. “Work on the model” adds changing the model, running rule sets and plugins, and writing exports. Behind the levels are single permissions. One sits in between: the model in outline, which shows which classes the model has and how many objects, but no names, values, identifiers or file names.",
-      },
-      {
-        heading: "Keep one workspace to yourself",
-        text: "“Never show the data of this workspace to AI clients” is saved with the workspace and is stronger than the level. Use it for a delivery that must not leave the computer, even while assistants may read your other models. While the server runs, the status bar says how much of the window in front assistants get to see.",
       },
       {
         heading: "Local, and undoable",
@@ -458,21 +458,26 @@ export const features: Feature[] = [
     ],
     points: [
       "Works with MCP clients such as Claude",
-      "Default: standards only, none of your data",
-      "Read and change permissions, granted by you",
-      "A workspace can be closed to assistants for good",
+      "Standards and profiles without asking",
+      "Your data only after you allow it, per workspace",
+      "The status bar shows what assistants get",
       "Off by default, local only, protected by a token",
     ],
     shots: [
       {
-        file: "18-mcp-permissions",
-        alt: "The AI clients settings of CIMlens with the three permission levels, Standards only chosen",
-        caption: "What AI clients may do: the default gives them the standards and none of your data.",
+        file: "18-mcp-ask",
+        alt: "CIMlens asking whether AI clients may work with the open model, with the buttons Don't allow and Allow for this workspace",
+        caption: "The first time an assistant wants your data, CIMlens asks. Behind the question: a query the assistant handed over, run by the user.",
       },
       {
-        file: "19-mcp-single-permissions",
-        alt: "The single permissions for AI clients in CIMlens: change the Studio, hand over queries, see the model in outline, read the model's data, change the model, run rule sets and plugins",
-        caption: "Each permission by itself, and the switch that closes one workspace to AI clients.",
+        file: "19-mcp-status",
+        alt: "The status bar of CIMlens saying that AI clients can work with this model, with buttons to stop sharing or to be asked again",
+        caption: "The status bar says what assistants get of the model in front, and lets you take it back.",
+      },
+      {
+        file: "20-mcp-settings",
+        alt: "The MCP settings of CIMlens: one switch to run the server, the state of this workspace, and the lines to set up a client",
+        caption: "The settings: one switch, and the lines to set up your assistant.",
       },
     ],
   },

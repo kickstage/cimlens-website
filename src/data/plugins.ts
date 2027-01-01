@@ -50,7 +50,7 @@ export const plugins: Plugin[] = [
   },
   {
     name: "MCP",
-    text: "Connects AI assistants on the same computer: to the standards by default, to your model only if you allow it.",
+    text: "Connects AI assistants on the same computer: to the standards freely, to your model only after CIMlens has asked you.",
     feature: "ai-assistants",
   },
 ];
