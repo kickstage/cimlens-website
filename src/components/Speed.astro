@@ -1,0 +1,342 @@
+---
+// Load times measured with `cargo run --release --example cimbench` from the CIMlens repository, on an
+// Apple M4 Pro, with ENTSO-E's public CGMES 2.4.15 RealGrid test configuration as a zip archive. Measure
+// again before changing a number here; the stages must add up to the total.
+import { site } from "../data/site";
+
+const model = { megabytes: 86.5, objects: 149166, values: 931116 };
+const stages = [
+  { name: "Unzip", ms: 8.3 },
+  { name: "Parse", ms: 4.5 },
+  { name: "Index", ms: 11.1 },
+];
+const total = stages.reduce((sum, s) => sum + s.ms, 0);
+const slowdown = 100;
+const after = [
+  { value: "0.1 ms", label: "to search every name and ID" },
+  { value: "4 ms", label: "to check every object against the schema" },
+  { value: "41 MB", label: "of memory for the index, on top of the files" },
+];
+const number = (n: number) => n.toLocaleString("en-GB");
+---
+
+<div class="speed" data-total={total} data-slowdown={slowdown}>
+  <div class="speed-text">
+    <h2>A real grid model, open in {Math.round(total)} milliseconds</h2>
+    <p>
+      {site.name} is written in Rust. It reads CIMXML on all processor cores and keeps the whole model in memory, so
+      even a large delivery is read in a fraction of a second, and search answers on every keystroke.
+    </p>
+    <dl>
+      {
+        after.map((a) => (
+          <div>
+            <dt>{a.value}</dt>
+            <dd>{a.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div class="speed-demo" role="img" aria-label={`Loading ${model.megabytes} MB of CIMXML with ${number(model.objects)} objects takes ${total.toFixed(1)} milliseconds: ${stages.map((s) => `${s.name.toLowerCase()} ${s.ms} ms`).join(", ")}.`}>
+    <p class="file">
+      <span>RealGrid.zip</span>
+      <span>{model.megabytes} MB of CIMXML</span>
+    </p>
+    <div class="bar">
+      {
+        stages.map((s) => (
+          <div class="stage" style={`flex:${s.ms}`} data-ms={s.ms}>
+            <i />
+          </div>
+        ))
+      }
+    </div>
+    <div class="legend">
+      {
+        stages.map((s) => (
+          <span style={`flex:${s.ms}`}>
+            {s.name} <b>{s.ms} ms</b>
+          </span>
+        ))
+      }
+    </div>
+    <p class="clock"><output>{total.toFixed(1)}</output> ms</p>
+    <p class="result">
+      <span><b data-count={model.objects}>{number(model.objects)}</b> objects</span>
+      <span><b data-count={model.values}>{number(model.values)}</b> attribute values</span>
+    </p>
+    <p class="slow">
+      Shown {slowdown} times slower than it happens.
+      <button type="button" hidden>Play again</button>
+    </p>
+  </div>
+
+  <p class="measured">
+    Measured on an Apple M4 Pro with ENTSO-E's public CGMES 2.4.15 RealGrid test configuration, using the benchmark
+    in the <a href={`${site.repo}/blob/main/examples/cimbench.rs`}>{site.name} repository</a>. The times are for
+    reading the model; drawing the window comes on top.
+  </p>
+</div>
+
+<script>
+  // Without this script, or with reduced motion, the component shows its finished state.
+  for (const root of document.querySelectorAll<HTMLElement>(".speed")) {
+    const total = Number(root.dataset.total);
+    const slowdown = Number(root.dataset.slowdown);
+    const stages = [...root.querySelectorAll<HTMLElement>(".stage")];
+    const fills = stages.map((s) => s.querySelector<HTMLElement>("i")!);
+    const clock = root.querySelector("output")!;
+    const counts = [...root.querySelectorAll<HTMLElement>("[data-count]")];
+    const replay = root.querySelector("button")!;
+    const format = new Intl.NumberFormat("en-GB");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    const show = (ms: number) => {
+      let start = 0;
+      stages.forEach((stage, i) => {
+        const length = Number(stage.dataset.ms);
+        const part = Math.min(1, Math.max(0, (ms - start) / length));
+        fills[i].style.transform = `scaleX(${part})`;
+        start += length;
+      });
+      clock.textContent = ms.toFixed(1);
+      // Objects appear while the files are parsed and indexed, not while they are unzipped.
+      const first = Number(stages[0].dataset.ms);
+      const done = Math.min(1, Math.max(0, (ms - first) / (total - first)));
+      for (const c of counts) c.textContent = format.format(Math.round(Number(c.dataset.count) * done));
+      root.classList.toggle("done", ms >= total);
+    };
+
+    const play = () => {
+      cancelAnimationFrame(frame);
+      replay.hidden = true;
+      const began = performance.now();
+      const step = (now: number) => {
+        const ms = Math.min(total, (now - began) / slowdown);
+        show(ms);
+        if (ms < total) frame = requestAnimationFrame(step);
+        else replay.hidden = false;
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    replay.addEventListener("click", play);
+    if (!still.matches) {
+      show(0);
+      const seen = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            seen.disconnect();
+            play();
+          }
+        },
+        { threshold: 0.6 },
+      );
+      seen.observe(root.querySelector(".speed-demo")!);
+    }
+  }
+</script>
+
+<style>
+  .speed {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 1.5rem 3.5rem;
+    align-items: center;
+  }
+
+  .speed-text p {
+    color: var(--muted);
+    margin-top: 0.9rem;
+  }
+
+  dl {
+    margin: 1.75rem 0 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  dt {
+    font: 600 1.25rem/1.2 var(--mono);
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .speed-demo {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1.5rem 1.75rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+  }
+
+  .speed-demo p {
+    margin: 0;
+  }
+
+  .file {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+  }
+
+  .file span:first-child {
+    color: var(--text);
+  }
+
+  .bar,
+  .legend {
+    display: flex;
+    gap: 3px;
+  }
+
+  .bar {
+    margin-top: 1rem;
+    height: 0.9rem;
+  }
+
+  .stage {
+    background: var(--raised);
+    border-radius: 3px;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .stage i {
+    display: block;
+    height: 100%;
+    transform-origin: left;
+  }
+
+  .stage:nth-child(1) i {
+    background: #fcb23b;
+  }
+
+  .stage:nth-child(2) i {
+    background: #f58648;
+  }
+
+  .stage:nth-child(3) i {
+    background: #e85d63;
+  }
+
+  .legend {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .legend span {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .legend b {
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .clock {
+    margin-top: 1.5rem !important;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+
+  .clock output {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .speed.done .clock output {
+    color: var(--primary);
+  }
+
+  .result {
+    margin-top: 0.75rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    color: var(--muted);
+  }
+
+  .result b {
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slow {
+    margin-top: 1.25rem !important;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.75rem;
+    color: var(--muted);
+    font-family: var(--sans);
+  }
+
+  .slow button {
+    font: inherit;
+    color: var(--primary);
+    background: none;
+    border: 0;
+    padding: 0.25rem 0;
+    cursor: pointer;
+  }
+
+  .slow button:hover {
+    text-decoration: underline;
+  }
+
+  .measured {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.875rem;
+    max-width: 52rem;
+  }
+
+  .measured a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 60rem) {
+    .speed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .speed-demo {
+      padding: 1.25rem;
+    }
+
+    .legend {
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+  }
+</style>

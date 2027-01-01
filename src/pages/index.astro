@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Shot from "../components/Shot.astro";
 import Download from "../components/Download.astro";
+import Speed from "../components/Speed.astro";
 import { site, href } from "../data/site";
 import { features } from "../data/features";
 import { release } from "../data/release";
@@ -81,13 +82,19 @@ const schema = {
         </div>
         <div>
           <h3>Fast, built in Rust</h3>
-          <p>Native code reads whole deliveries into memory. Search, tables and queries answer while you type.</p>
+          <p>An 86 MB grid model opens in 24 milliseconds. Search, tables and queries answer while you type.</p>
         </div>
         <div>
           <h3>Extensible</h3>
           <p>Plugins add data sources, exports and checks. An MCP server connects AI assistants.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <Speed />
     </div>
   </section>
 
