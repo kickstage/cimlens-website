@@ -268,16 +268,64 @@ export const features: Feature[] = [
     ],
   },
   {
-    slug: "studio",
-    name: "Profiles of your own",
-    title: "Read the CIM schema and define profiles of your own",
+    slug: "standards",
+    name: "Read the standard",
+    title: "A CGMES and CIM class reference on your desktop",
     summary:
-      "The Studio shows the schema a model is read against, with documentation and inheritance, and lets you add classes, attributes and stricter rules of your own.",
-    lead: "Every TSO and DSO extends the CIM somewhere. The Studio is where you read the standard and describe what you added to it.",
+      "Browse the classes, attributes and enumerations of CGMES 2.4.15, CGMES 3.0 and ENTSO-E's network code profiles, with documentation and inheritance diagrams. No model needed.",
+    lead: "What does the standard say about this class, which profile does that attribute belong to, and is it required? CIMlens answers from the published schemas, with or without a model open.",
     sections: [
       {
-        heading: "The schema, readable",
-        text: "Browse the packages of the loaded CGMES version, read a class's documentation, and see its inheritance and associations as a diagram, with the number of objects the loaded model has of each.",
+        heading: "Open a standard without any data",
+        text: "The welcome screen opens CGMES 2.4.15, CGMES 3.0 or the network code profiles on their own. The Studio lists the packages of the standard, and a search finds any class or attribute by name. Buttons for EQ, SSH, TP, SV and the other profiles narrow the list to one of them.",
+      },
+      {
+        heading: "A class, as the standard defines it",
+        text: "The page of a class has its description, the profiles it appears in and its identifier. A diagram shows what it inherits from and which classes refer to it. Below are its own attributes and associations and the inherited ones, each with datatype, unit, multiplicity, profile and description.",
+      },
+      {
+        heading: "Next to your model",
+        text: "With a model loaded, the same pages say how the model uses the standard: how many objects each class has, and how many of them set each attribute. “Show Class in Studio” takes you from any object to its definition, and from a class page you get back to its objects.",
+        link: { label: "More on browsing a model", href: "/features/browse/" },
+      },
+      {
+        heading: "The standards themselves",
+        text: "CGMES 2.4.15 and 3.0 come with CIMlens. The network code profiles, with contingencies, remedial actions, assessed elements and schedules, are downloaded from ENTSO-E's library on GitHub when you ask for them. RDFS files of your own, such as a vendor extension, can be added and read the same way.",
+        link: { label: "Define profiles of your own", href: "/features/studio/" },
+      },
+    ],
+    points: [
+      "CGMES 2.4.15 and 3.0 built in, network code profiles on request",
+      "Documentation, datatypes, units and multiplicities",
+      "Inheritance and associations as a diagram",
+      "Search across classes and attributes, filter by profile",
+      "Works without a model",
+    ],
+    shots: [
+      {
+        file: "17-standard-class",
+        alt: "The class PowerTransformer of CGMES 3.0 in CIMlens: search results on the left, the description, an inheritance diagram and the attributes with datatype and multiplicity on the right",
+        caption: "PowerTransformer in CGMES 3.0: description, inheritance, and every attribute with its profile, datatype and multiplicity.",
+      },
+      {
+        file: "07-studio-schema",
+        alt: "The class ACLineSegment in the CGMES 3.0 schema in CIMlens with its documentation and an inheritance diagram",
+        caption: "The diagram counts the objects the loaded model has of each class.",
+      },
+    ],
+  },
+  {
+    slug: "studio",
+    name: "Profiles of your own",
+    title: "Define CIM profiles and extensions of your own",
+    summary:
+      "Describe what your models add to the CIM: classes, attributes, enumerations and profiles of your own, checked against the loaded model as you write them.",
+    lead: "Every TSO and DSO extends the CIM somewhere. The Studio is where you describe what you added to it.",
+    sections: [
+      {
+        heading: "On top of the standard",
+        text: "The Studio shows the schema the model is read against, and a project of yours is laid over it. What you define gets a description and a datatype, is checked, and no longer counts as unknown.",
+        link: { label: "Reading the standard in the Studio", href: "/features/standards/" },
       },
       {
         heading: "Extensions as a project",
@@ -285,8 +333,8 @@ export const features: Feature[] = [
       },
     ],
     points: [
-      "CGMES 2.4.15 and 3.0 schemas built in",
-      "Inheritance and associations as diagrams",
+      "Laid over CGMES 2.4.15 or 3.0",
+      "Definitions proposed from how the model uses them",
       "Your own classes, attributes and enumerations",
       "The model is validated against your profile",
     ],
