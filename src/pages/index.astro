@@ -120,7 +120,7 @@ const schema = {
               <h3>{row.heading}</h3>
               <p>{row.text}</p>
               <a class="more" href={href(`/features/${row.f.slug}/`)}>
-                More on {row.f.name.toLowerCase()} →
+                More on {row.f.name.toLowerCase()}&nbsp;→
               </a>
             </div>
             <Shot file={row.f.shots[row.shot].file} alt={row.f.shots[row.shot].alt} sizes="(min-width: 60rem) 44rem, 100vw" />

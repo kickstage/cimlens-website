@@ -28,7 +28,7 @@ import { features } from "../../data/features";
               <h2 style="font-size:1.6rem;margin-bottom:.75rem">{f.name}</h2>
               <p>{f.summary}</p>
               <a class="more" href={href(`/features/${f.slug}/`)}>
-                {f.title} →
+                {f.title}&nbsp;→
               </a>
             </div>
             <Shot file={f.shots[0].file} alt={f.shots[0].alt} sizes="(min-width: 60rem) 44rem, 100vw" eager={index === 0} />

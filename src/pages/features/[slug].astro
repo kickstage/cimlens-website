@@ -41,7 +41,7 @@ const { feature, previous, next } = Astro.props;
               {section.link && (
                 <p>
                   <a class="more" href={href(section.link.href)}>
-                    {section.link.label} →
+                    {section.link.label}&nbsp;→
                   </a>
                 </p>
               )}
@@ -87,7 +87,7 @@ const { feature, previous, next } = Astro.props;
           {
             previous && (
               <a href={href(`/features/${previous.slug}/`)}>
-                <span>Previous</span>← {previous.name}
+                <span>Previous</span>←&nbsp;{previous.name}
               </a>
             )
           }
@@ -97,7 +97,7 @@ const { feature, previous, next } = Astro.props;
             next && (
               <a href={href(`/features/${next.slug}/`)}>
                 <span>Next</span>
-                {next.name} →
+                {next.name}&nbsp;→
               </a>
             )
           }
