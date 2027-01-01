@@ -3,7 +3,7 @@ export const site = {
   name: "CIMlens",
   tagline: "The open-source viewer and editor for CGMES models",
   description:
-    "CIMlens is a free, open-source desktop application for CGMES and CIM models: browse, validate, edit, compare and query CIMXML files on macOS, Windows and Linux.",
+    "CIMlens is a free, open-source desktop application for CGMES and CIM models, written in Rust: browse, validate, edit, compare and query CIMXML files on macOS, Windows and Linux.",
   repo: "https://github.com/kickstage/cimlens",
   releases: "https://github.com/kickstage/cimlens/releases",
   issues: "https://github.com/kickstage/cimlens/issues",

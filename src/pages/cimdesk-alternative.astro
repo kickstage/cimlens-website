@@ -4,8 +4,9 @@ import Shot from "../components/Shot.astro";
 import Download from "../components/Download.astro";
 import { site, href } from "../data/site";
 
-// What this page says about CIMdesk comes from ENTSO-E's own page and nowhere else. Check it again, and move
-// the date, whenever the page is touched.
+// What this page says about CIMdesk comes from ENTSO-E's own page and nowhere else: where that page says
+// nothing, the table says "No public information". Check it again, and move the date, whenever the page is
+// touched.
 const source = "https://www.entsoe.eu/data/cim";
 const checked = "January 2027";
 ---
@@ -49,6 +50,11 @@ const checked = "January 2027";
           features on each.
         </li>
         <li>
+          <strong>Anyone working with large models.</strong> {site.name} is written in Rust. It reads
+          CIMXML and keeps the model in memory in native code, so big deliveries open quickly and searches, tables and
+          queries answer while you type.
+        </li>
+        <li>
           <strong>Teams that want to extend their tool.</strong> {site.name} is open source and built from plugins. You
           can add your own data sources, exports and checks, or connect an AI assistant over MCP.
         </li>
@@ -63,10 +69,9 @@ const checked = "January 2027";
   <section>
     <div class="wrap">
       <div class="section-head">
-        <h2>The facts, side by side</h2>
+        <h2>{site.name} and CIMdesk compared</h2>
         <p>
-          The CIMdesk column repeats what <a href={source}>ENTSO-E's page on the Common Information Model</a> said in
-          {checked}. Where that page says nothing, neither do we.
+          Details about CIMdesk are taken from <a href={source}>ENTSO-E's description of the tool</a>, as of {checked}.
         </p>
       </div>
       <div class="table-wrap">
@@ -107,12 +112,17 @@ const checked = "January 2027";
             <tr>
               <th>Platforms</th>
               <td>macOS, Windows, Linux</td>
-              <td>Not stated on that page</td>
+              <td>No public information</td>
             </tr>
             <tr>
               <th>Extending it</th>
               <td>Plugins as WebAssembly components; MCP server for AI assistants</td>
-              <td>Not stated on that page</td>
+              <td>No public information</td>
+            </tr>
+            <tr>
+              <th>Built with</th>
+              <td>Rust, as a native application</td>
+              <td>No public information</td>
             </tr>
           </tbody>
         </table>

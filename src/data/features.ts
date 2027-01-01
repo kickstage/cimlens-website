@@ -43,6 +43,7 @@ export const features: Feature[] = [
     ],
     points: [
       "CGMES 2.4.15 and CGMES 3.0",
+      "Written in Rust: the whole model in memory, in native code",
       "Files, folders and zip archives, several at once",
       "Filter the whole view by profile: EQ, SSH, TP, SV, DL, GL, boundary",
       "Dangling references counted and listed as the model loads",
