@@ -14,7 +14,8 @@ export interface Feature {
   /** Meta description and card text. */
   summary: string;
   lead: string;
-  sections: { heading: string; text: string }[];
+  /** A section can end in a link to another page of the site. */
+  sections: { heading: string; text: string; link?: { label: string; href: string } }[];
   points: string[];
   shots: Shot[];
 }
@@ -209,11 +210,17 @@ export const features: Feature[] = [
         heading: "SPARQL when you need it",
         text: "The code editor runs SPARQL over the model. The model's prefixes are already declared, and completion knows the classes and attributes of the loaded CGMES version. Queries can be saved with the workspace and come with examples to start from.",
       },
+      {
+        heading: "Not fluent in SPARQL? Ask your AI assistant",
+        text: "Connect the AI assistant you already use, such as Claude, and put the question in your own words. It reads the schema, writes the query, runs it on the model you have open and explains what came back.",
+        link: { label: "How AI assistants connect", href: "/features/ai-assistants/" },
+      },
     ],
     points: [
       "SELECT queries with aggregates, grouping and ordering",
       "Completion for classes and attributes",
       "Saved queries and examples",
+      "Or ask an AI assistant to write the query",
       "Results as tables, with CSV export",
     ],
     shots: [
@@ -292,34 +299,34 @@ export const features: Feature[] = [
     ],
   },
   {
-    slug: "plugins-and-ai",
-    name: "Plugins and AI",
-    title: "Extend CIMlens with plugins, and connect AI assistants over MCP",
+    slug: "ai-assistants",
+    name: "AI assistants",
+    title: "Ask an AI assistant about your CGMES model, over MCP",
     summary:
-      "Plugins add data sources, exports, checks, commands and views. A built-in MCP server lets AI assistants on the same computer work with the model.",
-    lead: "CIMlens is built from plugins, and you can add your own: read from your asset database, export to your planning tool, run the checks your process needs.",
+      "A built-in MCP server lets the AI assistant you already use search, query and check the model you have open, on your own computer.",
+    lead: "You do not have to know SPARQL or the CIM class names to question a model. Connect an AI assistant such as Claude, ask in your own words, and it works on the model in the window in front.",
     sections: [
       {
-        heading: "Plugins in a sandbox",
-        text: "Reading CIMXML, the rules, the queries, the diagrams and the map are all plugins that come with CIMlens. Further plugins are installed from a file. Each is a WebAssembly component that runs in a sandbox and reaches only what you granted when you installed it.",
+        heading: "Ask in plain language",
+        text: "“Which lines have no current limit?” “How many transformers does each substation have?” The assistant looks up the classes and attributes in the schema, writes the SPARQL, runs it on your model and explains the result. The query is yours to keep: paste it into the query editor and save it with the workspace.",
+        link: { label: "More on queries", href: "/features/query/" },
       },
       {
-        heading: "An MCP server for AI assistants",
-        text: "AI clients that speak the Model Context Protocol, such as Claude, can work with the model in the window in front: its data, its problems, the schema. The server is off until you switch it on and listens on your computer only. Clients read unless you allow changes; a change they make shows in the window and is undone like one of your own.",
+        heading: "What an assistant can see",
+        text: "Any client that speaks the Model Context Protocol can connect. It gets a summary of the model, search, objects with their attributes and references, SPARQL, the problems list, the installed rule sets, and the schema of the loaded CGMES version.",
+      },
+      {
+        heading: "You stay in control",
+        text: "The server is off until you switch it on, listens on your computer only, and lets in only clients with the token from the settings. Clients read unless you allow changes with a second switch. A change an assistant makes shows in the window, appears under Review Changes and is undone like one of your own.",
       },
     ],
     points: [
-      "Data sources, file formats, exports, checks, commands and views",
-      "Plugins written in Rust, packaged as one file",
-      "Permissions granted per plugin at install",
-      "MCP server off by default, local only",
+      "Works with MCP clients such as Claude",
+      "Search, objects, SPARQL, problems and schema",
+      "Off by default, local only, protected by a token",
+      "Read-only unless you allow changes",
     ],
     shots: [
-      {
-        file: "12-plugins",
-        alt: "The plugin list in the CIMlens settings showing the plugins the application is built from",
-        caption: "The plugins CIMlens itself is built from.",
-      },
       {
         file: "11-mcp-settings",
         alt: "The MCP settings of CIMlens with the server switched off and changes by clients not allowed",

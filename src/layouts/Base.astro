@@ -47,6 +47,7 @@ const under = (prefix: string) => path.startsWith(href(prefix));
         </a>
         <nav aria-label="Main">
           <a href={href("/features/")} aria-current={under("/features/") ? "page" : undefined}>Features</a>
+          <a class="optional" href={href("/plugins/")} aria-current={under("/plugins/") ? "page" : undefined}>Plugins</a>
           <a class="optional" href={site.docs}>Docs</a>
           <a class="optional" href={site.repo}>GitHub</a>
           <a class="button small" href={href("/download/")}>Download</a>
@@ -68,6 +69,7 @@ const under = (prefix: string) => path.startsWith(href(prefix));
           <h2>Product</h2>
           <ul>
             <li><a href={href("/features/")}>Features</a></li>
+            <li><a href={href("/plugins/")}>Plugins</a></li>
             <li><a href={href("/download/")}>Download</a></li>
             <li><a href={href("/cimdesk-alternative/")}>Alternative to CIMdesk</a></li>
           </ul>

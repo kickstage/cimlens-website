@@ -7,7 +7,7 @@ import { features } from "../../data/features";
 
 <Base
   title={`Features of ${site.name}: browse, validate, edit, compare and query CGMES`}
-  description="What CIMlens does with CGMES and CIMXML models: browsing, search, validation with SHACL, editing, difference models, SPARQL, diagrams, custom profiles, plugins and MCP."
+  description="What CIMlens does with CGMES and CIMXML models: browsing, search, validation with SHACL, editing, difference models, SPARQL, diagrams, custom profiles and AI assistants over MCP."
 >
   <div class="page-head">
     <div class="wrap">
@@ -35,6 +35,23 @@ import { features } from "../../data/features";
           </div>
         ))
       }
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>Most of this is a plugin</h2>
+          <p>
+            Reading CIMXML, the rules, the queries, the diagrams and the map are plugins that come with {site.name}.
+            See what each does, and how to add your own.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="button quiet" href={href("/plugins/")}>Plugins</a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>

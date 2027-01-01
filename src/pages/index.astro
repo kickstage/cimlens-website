@@ -86,7 +86,7 @@ const schema = {
         </div>
         <div>
           <h3>Extensible</h3>
-          <p>Plugins add data sources, exports and checks. An MCP server connects AI assistants.</p>
+          <p>Plugins add data sources, exports and checks. An MCP server connects the AI assistant you already use.</p>
         </div>
       </div>
     </div>
@@ -151,11 +151,12 @@ const schema = {
           <h2>Build on it</h2>
           <p>
             {site.name} is made of plugins, and yours can sit beside them: read from your own systems, export to your
-            own formats, add the checks your process needs. The developer documentation takes you from an empty crate
-            to an installed plugin.
+            own formats, add the checks your process needs. See the plugins it comes with, or go straight to the
+            developer documentation.
           </p>
         </div>
         <div class="actions">
+          <a class="button quiet" href={href("/plugins/")}>Plugins</a>
           <a class="button quiet" href={`${site.docs}/plugins/`}>Developer docs</a>
         </div>
       </div>

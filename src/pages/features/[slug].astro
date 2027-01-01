@@ -38,6 +38,13 @@ const { feature, previous, next } = Astro.props;
             <>
               <h2>{section.heading}</h2>
               <p>{section.text}</p>
+              {section.link && (
+                <p>
+                  <a class="more" href={href(section.link.href)}>
+                    {section.link.label} →
+                  </a>
+                </p>
+              )}
             </>
           ))
         }

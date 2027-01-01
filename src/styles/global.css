@@ -412,7 +412,7 @@ section {
   text-decoration: none;
 }
 
-.card:hover {
+a.card:hover {
   border-color: #46505a;
   background: var(--raised);
 }
@@ -746,4 +746,58 @@ tbody th {
   display: block;
   width: 128px;
   height: auto;
+}
+
+.card .more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.prose .more {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.prose .more:hover {
+  text-decoration: underline;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  padding-top: 1rem;
+  border-top: 2px solid var(--line);
+}
+
+.steps li::before {
+  content: counter(step);
+  font: 600 0.85rem var(--mono);
+  color: var(--primary);
+}
+
+.steps h3 {
+  margin: 0.35rem 0 0.4rem;
+}
+
+.steps p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 60rem) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
 }

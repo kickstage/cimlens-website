@@ -12,5 +12,6 @@ export default defineConfig({
   trailingSlash: "always",
   // Compressing drops line breaks between words and the links or values beside them.
   compressHTML: false,
+  redirects: { "/features/plugins-and-ai/": "/plugins/" },
   integrations: [sitemap()],
 });
