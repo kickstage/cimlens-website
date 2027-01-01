@@ -1,12 +1,15 @@
 name: Deploy
 
-# Builds the site and publishes it on GitHub Pages. Also runs once a day and on request, so that a new release
-# of CIMlens shows up on the download page without a change here.
+# Builds the site and publishes it on GitHub Pages.
+#
+# The download page is built from the latest published release of CIMlens. So that a new release shows up
+# without a change here, this also runs four times an hour: such a run looks whether the site already offers
+# the latest release, and builds only when it does not. A push and a run by hand always build.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +22,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # On a timed run: is there a release the site does not offer yet?
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.look.outputs.build }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          latest=$(gh api repos/kickstage/cimlens/releases/latest --jq .tag_name 2>/dev/null | sed 's/^v//' || true)
+          shown=$(curl -fsSL "https://cimlens.com/download/?$(date +%s)" | grep -o -E 'Version [0-9][0-9A-Za-z.+-]*' | head -1 | sed -e 's/^Version //' -e 's/[.,]$//' || true)
+          echo "Latest release: ${latest:-none}. The site offers: ${shown:-none}."
+          if [ -n "$latest" ] && [ "$latest" != "$shown" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
