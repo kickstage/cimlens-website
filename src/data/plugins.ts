@@ -56,7 +56,7 @@ export const plugins: Plugin[] = [
 ];
 
 export const kinds = [
-  { name: "Data source", text: "A place models come from besides files, such as a database or a service. It appears under File as “Open from …”." },
+  { name: "Data source", text: "A place models come from besides files, such as a database or a service. It appears under File as \"Open from …\"." },
   { name: "Format", text: "A kind of file models are read from, offered in the dialog for opening files." },
   { name: "Exporter", text: "A format the model, or something about it, goes out as, under File > Export." },
   { name: "Check", text: "Findings of your own that join the problems list beside the built-in ones." },

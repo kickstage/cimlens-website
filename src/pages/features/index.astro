@@ -13,8 +13,7 @@ import { features } from "../../data/features";
     <div class="wrap">
       <h1>Everything {site.name} does with a CGMES model</h1>
       <p class="lead">
-        One application for the work around CIM grid models, from a first look at a delivery to a corrected file or a
-        difference model going back out.
+        Each has a page of its own with screenshots.
       </p>
     </div>
   </div>
@@ -28,7 +27,7 @@ import { features } from "../../data/features";
               <h2 style="font-size:1.6rem;margin-bottom:.75rem">{f.name}</h2>
               <p>{f.summary}</p>
               <a class="more" href={href(`/features/${f.slug}/`)}>
-                {f.title}&nbsp;→
+                Details&nbsp;→
               </a>
             </div>
             <Shot file={f.shots[0].file} alt={f.shots[0].alt} sizes="(min-width: 60rem) 44rem, 100vw" eager={index === 0} />

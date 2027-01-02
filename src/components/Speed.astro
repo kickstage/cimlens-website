@@ -13,7 +13,6 @@ const stages = [
 const total = stages.reduce((sum, s) => sum + s.ms, 0);
 const slowdown = 100;
 const after = [
-  { value: "0.1 ms", label: "to search every name and ID" },
   { value: "4 ms", label: "to check every object against the schema" },
   { value: "41 MB", label: "of memory for the index, on top of the files" },
 ];
@@ -22,10 +21,10 @@ const number = (n: number) => n.toLocaleString("en-GB");
 
 <div class="speed" data-total={total} data-slowdown={slowdown}>
   <div class="speed-text">
-    <h2>A real grid model, open in {Math.round(total)} milliseconds</h2>
+    <h2>Why it feels instant</h2>
     <p>
-      {site.name} is written in Rust. It reads CIMXML on all processor cores and keeps the whole model in memory, so
-      even a large delivery is read in a fraction of a second, and search answers on every keystroke.
+      {site.name} is written in Rust. It reads CIMXML on all processor cores and keeps the whole model in memory,
+      which is why search answers on every keystroke.
     </p>
     <dl>
       {
@@ -69,7 +68,7 @@ const number = (n: number) => n.toLocaleString("en-GB");
     </p>
     <p class="slow">
       Shown {slowdown} times slower than it happens.
-      <button type="button" hidden>Play again</button>
+      <button type="button" style="visibility:hidden">Play again</button>
     </p>
   </div>
 
@@ -112,13 +111,13 @@ const number = (n: number) => n.toLocaleString("en-GB");
 
     const play = () => {
       cancelAnimationFrame(frame);
-      replay.hidden = true;
+      replay.style.visibility = "hidden";
       const began = performance.now();
       const step = (now: number) => {
         const ms = Math.min(total, (now - began) / slowdown);
         show(ms);
         if (ms < total) frame = requestAnimationFrame(step);
-        else replay.hidden = false;
+        else replay.style.visibility = "visible";
       };
       frame = requestAnimationFrame(step);
     };

@@ -1,5 +1,8 @@
 ---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import "../styles/global.css";
+import GridScene from "../components/GridScene.astro";
 import { site, href } from "../data/site";
 // The maker's logo as markup, so that its lettering takes the colour of the text around it.
 import makerLogo from "../assets/kickstage-logo.svg?raw";
@@ -9,9 +12,11 @@ interface Props {
   description: string;
   /** Structured data for search engines, as a schema.org object. */
   schema?: Record<string, unknown>;
+  /** The home page lies in the grid scene as a whole; the other pages carry it as a band at the top. */
+  world?: boolean;
 }
 
-const { title, description, schema } = Astro.props;
+const { title, description, schema, world = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(href("/og.png"), Astro.site);
 const path = Astro.url.pathname;
@@ -56,6 +61,7 @@ const under = (prefix: string) => path.startsWith(href(prefix));
     </header>
 
     <main id="main">
+      <GridScene banner={!world} />
       <slot />
     </main>
 
@@ -98,5 +104,8 @@ const under = (prefix: string) => path.startsWith(href(prefix));
         </p>
       </div>
     </footer>
+    <script>
+      import "../scripts/motion";
+    </script>
   </body>
 </html>

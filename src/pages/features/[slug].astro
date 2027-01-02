@@ -31,8 +31,8 @@ const { feature, previous, next } = Astro.props;
   </section>
 
   <section>
-    <div class="wrap split">
-      <div class="prose">
+    <div class:list={["wrap", { split: feature.points.length > 0 }]}>
+      <div class="prose" style={feature.points.length ? undefined : "max-width:46rem"}>
         {
           feature.sections.map((section) => (
             <>
@@ -49,12 +49,18 @@ const { feature, previous, next } = Astro.props;
           ))
         }
       </div>
-      <aside class="aside">
-        <h2>In short</h2>
-        <ul>
-          {feature.points.map((point) => <li>{point}</li>)}
-        </ul>
-      </aside>
+      {
+        feature.points.length > 0 && (
+          <aside class="aside">
+            <h2>Good to know</h2>
+            <ul>
+              {feature.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
     </div>
   </section>
 

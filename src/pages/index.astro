@@ -12,34 +12,45 @@ const rows = [
   {
     f: feature("validation"),
     heading: "See why validation fails",
-    text: "Schema checks run as the model loads. ENTSO-E's SHACL rule sets for the CGMES application profiles and QoCDC run when you ask. Every finding names its rule and opens its object.",
+    text: "Schema checks run as the model loads, ENTSO-E's SHACL rule sets and QoCDC when you ask. Every finding names its rule and opens its object.",
     shot: 0,
   },
   {
     f: feature("compare"),
     heading: "Compare models, exchange differences",
-    text: "Compare two models and review what changed. Read and write difference models as IEC 61970-552 defines them, and apply one to the model you have open.",
+    text: "Compare two models and review what changed. Read, write and apply IEC 61970-552 difference models.",
     shot: 0,
   },
   {
     f: feature("query"),
     heading: "Ask the model with SPARQL",
-    text: "Build a query by picking a class and conditions, or write SPARQL with completion for the classes and attributes of the loaded CGMES version.",
+    text: "Pick a class and conditions, or write SPARQL with completion for the loaded CGMES version. Or let your AI assistant write it.",
     shot: 0,
   },
   {
     f: feature("standards"),
     heading: "Look up the standard itself",
-    text: "Every class and attribute of CGMES 2.4.15, CGMES 3.0 and the network code profiles, with documentation, datatypes and inheritance diagrams. It works without a model, as a CIM reference on your desktop.",
+    text: "Every class and attribute of CGMES 2.4.15, 3.0 and the network code profiles, with documentation, datatypes and inheritance diagrams. It works without a model.",
     shot: 0,
   },
   {
     f: feature("diagrams-and-map"),
     heading: "Diagrams and a map, when the model has them",
-    text: "CIMlens draws the diagram layout and geographical location profiles, and takes you from a symbol to its object and back.",
+    text: "CIMlens draws the diagram layout and geographical location profiles. Click a symbol to get to its object.",
     shot: 0,
   },
 ];
+
+const headline = ["The", "open-source", "viewer", "and", "editor", "for"];
+// Measured values come from the speed section's benchmark; change them there first.
+const figures = [
+  { value: "24 ms", label: "to open an 86 MB grid model" },
+  { value: "0.1 ms", label: "to search every name and ID in it" },
+  { value: "€0", label: "MIT licence, no account, no licence key" },
+];
+
+// The features that have no row of their own above.
+const others = features.filter((f) => !rows.some((row) => row.f === f));
 
 const schema = {
   "@context": "https://schema.org",
@@ -57,16 +68,32 @@ const schema = {
 };
 ---
 
-<Base title={`${site.name}: open-source CGMES viewer, validator and editor`} description={site.description} schema={schema}>
+<Base title={`${site.name}: open-source CGMES viewer, validator and editor`} description={site.description} schema={schema} world>
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow">Open source · CGMES 2.4.15 and 3.0 · macOS, Windows, Linux</p>
-      <h1>The open-source viewer and editor for <em>CGMES models</em></h1>
+      <h1>
+        {headline.map((word, index) => <span style={`--word:${index}`}>{word} </span>)}<em style={`--word:${headline.length}`}>CGMES models</em>
+      </h1>
       <p class="lead">
-        {site.name} is a free, fast desktop application for CIM grid models, written in Rust. Browse, validate, edit,
-        compare and query whole CIMXML deliveries, on your own computer.
+        {site.name} is a fast desktop app for CGMES 2.4.15 and 3.0 models. Browse, validate, edit, compare and query
+        whole CIMXML deliveries on your own Mac, Windows or Linux computer.
       </p>
       <Download secondary={{ label: "View on GitHub", href: site.repo }} />
+    </div>
+    <dl class="figures wrap">
+      {
+        figures.map((figure) => (
+          <div>
+            <dt>{figure.value}</dt>
+            <dd>{figure.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div class="showcase">
+    <div class="wrap">
       <Shot
         file="01-browse-object"
         alt="CIMlens with a CGMES model open: the containment hierarchy on the left, a power transformer's attributes and references on the right"
@@ -77,41 +104,8 @@ const schema = {
 
   <section>
     <div class="wrap">
-      <div class="points">
-        <div>
-          <h3>Free and open source</h3>
-          <p>MIT licence, source on GitHub. No licence key, no account, no seat count.</p>
-        </div>
-        <div>
-          <h3>Local and private</h3>
-          <p>A desktop application. Your models stay on your computer and are never uploaded.</p>
-        </div>
-        <div>
-          <h3>Fast, built in Rust</h3>
-          <p>An 86 MB grid model opens in 24 milliseconds. Search, tables and queries answer while you type.</p>
-        </div>
-        <div>
-          <h3>Extensible</h3>
-          <p>Plugins add data sources, exports and checks. An MCP server connects your AI assistant, and asks you before it sees your data.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <Speed />
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
       <div class="section-head">
         <h2>What you can do with a CIM model</h2>
-        <p>
-          From opening a delivery to handing back a corrected one, {site.name} covers the daily work with CGMES and
-          CIMXML files.
-        </p>
       </div>
       {
         rows.map((row, index) => (
@@ -120,7 +114,7 @@ const schema = {
               <h3>{row.heading}</h3>
               <p>{row.text}</p>
               <a class="more" href={href(`/features/${row.f.slug}/`)}>
-                More on {row.f.name.toLowerCase()}&nbsp;→
+                {row.f.name}&nbsp;→
               </a>
             </div>
             <Shot file={row.f.shots[row.shot].file} alt={row.f.shots[row.shot].alt} sizes="(min-width: 60rem) 44rem, 100vw" />
@@ -133,15 +127,16 @@ const schema = {
   <section>
     <div class="wrap">
       <div class="section-head">
-        <h2>Everything in {site.name}</h2>
+        <h2>And the rest</h2>
       </div>
-      <ul class="cards">
+      <ul class="index">
         {
-          features.map((f) => (
+          others.map((f) => (
             <li>
-              <a class="card" href={href(`/features/${f.slug}/`)}>
+              <a class="entry" href={href(`/features/${f.slug}/`)}>
                 <h3>{f.name}</h3>
                 <p>{f.summary}</p>
+                <i aria-hidden="true">→</i>
               </a>
             </li>
           ))
@@ -150,46 +145,35 @@ const schema = {
     </div>
   </section>
 
-  <section>
+  <section data-grid-boost>
     <div class="wrap">
-      <div class="band">
-        <div>
-          <h2>Build on it</h2>
-          <p>
-            {site.name} is made of plugins, and yours can sit beside them: read from your own systems, export to your
-            own formats, add the checks your process needs. See the plugins it comes with, or go straight to the
-            developer documentation.
-          </p>
-        </div>
-        <div class="actions">
-          <a class="button quiet" href={href("/plugins/")}>Plugins</a>
-          <a class="button quiet" href={`${site.docs}/plugins/`}>Developer docs</a>
-        </div>
-      </div>
+      <Speed />
     </div>
   </section>
 
   <section>
-    <div class="wrap">
-      <div class="band">
-        <div>
-          <h2>A free, open-source alternative to CIMdesk</h2>
-          <p>
-            Not an ENTSO-E member, working on a Mac or on Linux, or wanting a tool you can read and extend? See how
-            {site.name} compares.
-          </p>
-        </div>
-        <div class="actions">
-          <a class="button quiet" href={href("/cimdesk-alternative/")}>Compare</a>
-        </div>
+    <div class="wrap pair">
+      <div>
+        <h2>Build on it</h2>
+        <p>
+          {site.name} is made of plugins, and takes yours: read from your own systems, export to your own formats,
+          add the checks your process needs.
+        </p>
+        <a href={href("/plugins/")}>Plugins&nbsp;→</a>
+        <a href={`${site.docs}/plugins/`}>Developer docs&nbsp;→</a>
+      </div>
+      <div>
+        <h2>An alternative to CIMdesk</h2>
+        <p>For people outside ENTSO-E, on a Mac or on Linux, or who want a tool they can read and extend.</p>
+        <a href={href("/cimdesk-alternative/")}>How they compare&nbsp;→</a>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="narrow" style="text-align:center">
+  <section class="closing-section">
+    <div class="narrow closing" style="text-align:center">
       <h2>Open your first model in a minute</h2>
-      <p class="lead" style="margin:1rem 0 2rem">Download, open a folder of CIMXML files, and look around.</p>
+      <p class="lead" style="margin:1rem 0 2rem">Download it and open a folder of CIMXML files.</p>
       <div style="display:inline-block;text-align:center">
         <Download />
       </div>

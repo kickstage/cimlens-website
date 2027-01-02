@@ -20,7 +20,7 @@ const checked = "January 2027";
       <h1>A free, open-source alternative to CIMdesk</h1>
       <p class="lead">
         CIMdesk is the tool many people in CGMES model exchange know. {site.name} is a newer one that anybody can
-        download, read the source of and extend. This page says plainly where each stands.
+        download, read the source of and extend.
       </p>
     </div>
   </div>
@@ -33,37 +33,6 @@ const checked = "January 2027";
         caption={`${site.name} validating a CGMES 3.0 test model.`}
         eager
       />
-    </div>
-  </section>
-
-  <section>
-    <div class="narrow prose">
-      <h2>Who {site.name} is for</h2>
-      <ul>
-        <li>
-          <strong>Organisations outside ENTSO-E.</strong> Distribution system operators, consultancies, software
-          vendors, universities and anybody else who works with CGMES files and wants a tool without negotiating a
-          licence first.
-        </li>
-        <li>
-          <strong>People on macOS and Linux.</strong> {site.name} runs on macOS, Windows and Linux, with the same
-          features on each.
-        </li>
-        <li>
-          <strong>Anyone working with large models.</strong> {site.name} is written in Rust. It reads
-          CIMXML and keeps the model in memory in native code, so ENTSO-E's RealGrid test model, 86 MB of
-          CIMXML, is read in 24 milliseconds on a current laptop, and searches, tables and queries answer while you
-          type.
-        </li>
-        <li>
-          <strong>Teams that want to extend their tool.</strong> {site.name} is open source and built from plugins. You
-          can add your own data sources, exports and checks, or connect an AI assistant over MCP.
-        </li>
-        <li>
-          <strong>Anyone who wants a second look.</strong> Nothing stops you from using both. {site.name} reads the same
-          CIMXML files and leaves them untouched unless you export.
-        </li>
-      </ul>
     </div>
   </section>
 
@@ -133,6 +102,33 @@ const checked = "January 2027";
 
   <section>
     <div class="narrow prose">
+      <h2>Who {site.name} is for</h2>
+      <ul>
+        <li>
+          Distribution system operators, consultancies, software vendors, universities and anybody else outside
+          ENTSO-E who works with CGMES files and does not want to negotiate a licence first.
+        </li>
+        <li>
+          People on macOS and Linux. {site.name} has the same features there as on Windows.
+        </li>
+        <li>
+          People with large models. {site.name} is written in Rust and reads ENTSO-E's RealGrid test model, 86 MB
+          of CIMXML, in 24 milliseconds on a current laptop.
+        </li>
+        <li>
+          Teams that want to extend their tool with their own data sources, exports and checks, or connect an AI
+          assistant over MCP.
+        </li>
+        <li>
+          Anyone who wants a second opinion. {site.name} reads the same CIMXML files and leaves them untouched
+          unless you export.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow prose">
       <h2>What {site.name} does</h2>
       <p>
         {site.name} loads whole CGMES 2.4.15 and 3.0 deliveries and shows them by containment, by class and by file.
@@ -141,7 +137,6 @@ const checked = "January 2027";
         layout and geographical location profiles. The <a href={href("/features/")}>feature pages</a> show each of these.
       </p>
       <h2>What {site.name} does not do</h2>
-      <p>An honest list, so you know before you download:</p>
       <ul>
         <li>It is not part of any ENTSO-E process. If your procedures name a tool, use that tool.</li>
         <li>It does not certify conformity. It runs the published rule sets and shows what they find.</li>
@@ -161,7 +156,7 @@ const checked = "January 2027";
       <div class="band">
         <div>
           <h2>Try {site.name} beside what you use today</h2>
-          <p>Open the same delivery in both and see which answers your question faster.</p>
+          <p>Open the same delivery in both.</p>
         </div>
         <Download />
       </div>

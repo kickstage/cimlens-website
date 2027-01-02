@@ -26,16 +26,16 @@ const docs = `${site.docs}/plugins`;
     <div class="wrap">
       <div class="section-head">
         <h2>The plugins {site.name} comes with</h2>
-        <p>They are always there and need no installing. Yours work by the same means.</p>
+        <p>They need no installing. Yours work by the same means.</p>
       </div>
-      <ul class="cards">
+      <ul class="index">
         {
           plugins.map((p) => (
             <li>
-              <a class="card" href={href(`/features/${p.feature}/`)}>
+              <a class="entry" href={href(`/features/${p.feature}/`)}>
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
-                <span class="more">See it at work&nbsp;→</span>
+                <i aria-hidden="true">→</i>
               </a>
             </li>
           ))
@@ -60,11 +60,11 @@ const docs = `${site.docs}/plugins`;
         <h2>What a plugin can add</h2>
         <p>One plugin can bring any of these, and the user finds each where they would expect it.</p>
       </div>
-      <ul class="cards">
+      <ul class="index plain">
         {
           kinds.map((k) => (
             <li>
-              <div class="card">
+              <div class="entry">
                 <h3>{k.name}</h3>
                 <p>{k.text}</p>
               </div>
@@ -76,13 +76,15 @@ const docs = `${site.docs}/plugins`;
   </section>
 
   <section>
-    <div class="wrap split">
-      <div class="prose">
+    <div class="wrap pair">
+      <div>
         <h2>Safe to install</h2>
         <p>
           An installed plugin is a WebAssembly component that runs in a sandbox. It has no files, no environment and
           no network except what its package asks for and you grant when you install it.
         </p>
+      </div>
+      <div>
         <h2>It never holds your model</h2>
         <p>
           A plugin reads the model through a small interface: objects, their attributes, who refers to them, a
@@ -90,15 +92,6 @@ const docs = `${site.docs}/plugins`;
           one step that Undo takes back.
         </p>
       </div>
-      <aside class="aside">
-        <h2>In short</h2>
-        <ul>
-          <li>Written in Rust, built for WebAssembly</li>
-          <li>Packaged as one <code>.cimlensplugin</code> file</li>
-          <li>Installed under Settings > Plugins</li>
-          <li>Permissions granted per plugin at install</li>
-        </ul>
-      </aside>
     </div>
   </section>
 
@@ -122,7 +115,7 @@ const docs = `${site.docs}/plugins`;
         </li>
         <li>
           <h3>Install it</h3>
-          <p>Hand the file to your colleagues. They install it under Settings > Plugins and grant what it needs.</p>
+          <p>Hand the file to your colleagues. They install it in the settings and grant what it needs.</p>
         </li>
       </ol>
       <div class="actions" style="margin-top:2rem">

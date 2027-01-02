@@ -1,0 +1,152 @@
+---
+// The living grid: the world behind the home page, or a band behind the title of any other page. The
+// canvas is decoration: the page reads the same without it, and the scene is only fetched once the page
+// itself has been drawn.
+interface Props {
+  /** A band at the top of the page instead of the whole window. */
+  banner?: boolean;
+}
+
+const { banner = false } = Astro.props;
+---
+
+<div class:list={["grid-scene", { banner }]} aria-hidden="true">
+  <canvas></canvas>
+  <div class="veil"></div>
+  <div class="lens"></div>
+  <div class="lens-label"></div>
+  <div class="lens-label"></div>
+  <div class="lens-label"></div>
+</div>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>(".grid-scene canvas");
+  const able = () => {
+    try {
+      const probe = document.createElement("canvas");
+      return !!(probe.getContext("webgl2") || probe.getContext("webgl"));
+    } catch {
+      return false;
+    }
+  };
+  if (canvas && able()) {
+    const load = () =>
+      import("../scripts/grid-scene")
+        .then((scene) => scene.start(canvas, canvas.parentElement!.classList.contains("banner")))
+        .catch((error) => console.warn("The grid scene did not start:", error));
+    if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 1200 });
+    else setTimeout(load, 200);
+  }
+</script>
+
+<style>
+  .grid-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* As a band it belongs to the top of the page and scrolls away with it. */
+  .grid-scene.banner {
+    position: absolute;
+    inset: -3.75rem 0 auto;
+    height: min(34rem, 80svh);
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+  }
+
+  .banner .veil {
+    opacity: 1;
+    background: linear-gradient(90deg, var(--bg) 8%, rgb(11 13 16 / 0.55) 45%, transparent 80%);
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+  }
+
+  canvas:global(.ready) {
+    opacity: 1;
+  }
+
+  .veil {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    opacity: var(--veil, 0);
+  }
+
+  .lens {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    opacity: 0;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: radial-gradient(circle, transparent 55%, rgb(79 195 174 / 0.07) 100%);
+    box-shadow:
+      0 0 60px rgb(79 195 174 / 0.12),
+      inset 0 0 40px rgb(79 195 174 / 0.08);
+  }
+
+  .lens::before,
+  .lens::after {
+    content: "";
+    position: absolute;
+    background: rgb(255 255 255 / 0.28);
+  }
+
+  /* Cross hairs at the rim, as on a measuring lens. */
+  .lens::before {
+    left: 50%;
+    top: -7px;
+    width: 1px;
+    height: 14px;
+  }
+
+  .lens::after {
+    top: 50%;
+    left: -7px;
+    height: 1px;
+    width: 14px;
+  }
+
+  .lens-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: -0.5rem 0 0 1rem;
+    padding: 0.3rem 0.55rem 0.35rem 0.6rem;
+    border-left: 1px solid var(--primary);
+    background: rgb(11 13 16 / 0.82);
+    font: 500 0.7rem/1.35 var(--mono);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .lens-label:global(.on) {
+    opacity: 1;
+  }
+
+  .lens-label :global(b) {
+    display: block;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .lens-label :global(span) {
+    color: var(--muted);
+  }
+
+  @media (max-width: 48rem) {
+    .lens-label {
+      display: none;
+    }
+  }
+</style>
